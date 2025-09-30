@@ -1,0 +1,48 @@
+@if (picture(); as p) {
+<div class="row">
+  <div class="col-12 col-lg-7">
+    <img class="img-fluid rounded border" [src]="p.image | imageSrc" alt="">
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <h3 class="mb-1">{{ p.title }}</h3>
+    <div class="text-muted mb-2">
+      par
+      <a [routerLink]="['/user', p.author.id]" class="text-decoration-none">
+        {{ p.author.displayName || p.author.email }}
+      </a>
+    </div>
+
+    <p>{{ p.description }}</p>
+
+    <button class="btn" type="button" [class.btn-outline-danger]="!p.likedByMe" [class.btn-danger]="p.likedByMe"
+      (click)="toggleLike()">
+      ♥ {{ p.likesCount }}
+      <span class="ms-2">{{ p.likedByMe ? 'Aimée' : 'Aimer' }}</span>
+    </button>
+  </div>
+</div>
+
+<hr>
+
+<h5>Commentaires</h5>
+
+@if (auth.isLogged()) {
+<form class="mb-3" (submit)="post()"> <!-- ← (submit) au lieu de (ngSubmit) -->
+  <textarea class="form-control mb-2" rows="2" [formControl]="commentCtrl" placeholder="Votre commentaire"></textarea>
+  <button type="submit" class="btn btn-primary" [disabled]="commentCtrl.invalid">Publier</button>
+</form>
+}
+
+
+<div class="list-group">
+  @for (c of comments(); track c.id) {
+  <div class="list-group-item">
+    <div class="small text-muted">
+      {{ c.author.displayName || c.author.email }} • {{ c.createdAt | date:'short' }}
+    </div>
+    <div>{{ c.content }}</div>
+  </div>
+  }
+</div>
+}

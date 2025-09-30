@@ -1,0 +1,24 @@
+<h2>Connexion</h2>
+<form class="col-12 col-md-6" [formGroup]="form" (submit)="submit()">
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" type="email" formControlName="email">
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <div class="text-danger small mt-1">Email invalide</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Mot de passe</label>
+    <input class="form-control" type="password" formControlName="password">
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <div class="text-danger small mt-1">Mot de passe requis</div>
+    }
+  </div>
+
+  <button class="btn btn-primary" [disabled]="form.invalid || form.pending">Se connecter</button>
+
+  @if (error()) {
+    <div class="text-danger mt-2">{{ error() }}</div>
+  }
+</form>

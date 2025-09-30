@@ -1,0 +1,15 @@
+meta {
+  name: get comments
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8080/api/picture/1/comment
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

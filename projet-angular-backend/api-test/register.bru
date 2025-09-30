@@ -1,0 +1,23 @@
+meta {
+  name: register
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/user
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email":"hola@test.com",
+    "displayName":"Hola Amigos",
+    "password":"1234"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

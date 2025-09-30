@@ -1,0 +1,41 @@
+<h2>Inscription</h2>
+
+<form class="col-12 col-md-6" [formGroup]="form" (submit)="submit()">
+  <div class="mb-3">
+    <label class="form-label">Nom affiché</label>
+    <input class="form-control" formControlName="displayName">
+    @if (form.controls.displayName.touched && form.controls.displayName.invalid) {
+      <div class="text-danger small mt-1">Nom affiché requis (≥ 2 caractères)</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" formControlName="email" type="email">
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <div class="text-danger small mt-1">Email invalide</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Mot de passe</label>
+    <input class="form-control" formControlName="password" type="password">
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <div class="text-danger small mt-1">Au moins 6 caractères</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Confirmer le mot de passe</label>
+    <input class="form-control" formControlName="confirm" type="password">
+    @if (form.errors?.['passwordMismatch']&& (form.controls.confirm.touched || form.controls.password.touched)) {
+      <div class="text-danger small mt-1">Les mots de passe ne correspondent pas</div>
+    }
+  </div>
+
+  <button class="btn btn-primary" [disabled]="form.invalid">Créer le compte</button>
+
+  @if (error()) {
+    <div class="text-danger mt-2">{{ error() }}</div>
+  }
+</form>

@@ -1,0 +1,24 @@
+meta {
+  name: post comment
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:8080/api/comment
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "content":"Belle image",
+    "picture": {
+      "id":1
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

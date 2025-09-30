@@ -1,0 +1,23 @@
+<h2>Poster une image</h2>
+<form class="col-12 col-md-6" [formGroup]="form" (submit)="submit()">
+  <div class="mb-3">
+    <label class="form-label">Titre</label>
+    <input class="form-control" formControlName="title">
+    @if (form.controls.title.touched && form.controls.title.invalid) {
+      <div class="text-danger small mt-1">Titre requis</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" rows="3" formControlName="description"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fichier image</label>
+    <input class="form-control" type="file" accept="image/*" (change)="onFile($event)">
+    @if (fileError()) { <div class="text-danger small mt-1">{{ fileError() }}</div> }
+  </div>
+
+  <button class="btn btn-primary" [disabled]="form.invalid || !file">Publier</button>
+</form>

@@ -1,0 +1,23 @@
+meta {
+  name: post picture
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/picture
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title":"Test image",
+    "description":"image de test",
+    "image":"http://image.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

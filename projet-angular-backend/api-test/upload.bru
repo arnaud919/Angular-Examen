@@ -1,0 +1,19 @@
+meta {
+  name: upload
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8080/api/picture/upload
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  image: @file(C:\Users\nunus\Downloads\screenshot-distanciel-08-09-2025-aprem.png)
+}
+
+settings {
+  encodeUrl: true
+}
